@@ -574,6 +574,36 @@ ul { margin: 0; padding: 0; list-style: none; }
 .soon-links a { font-weight: 600; color: var(--text-2); }
 .soon-links a:hover { color: var(--primary); }
 
+/* Legal pages */
+.prose ol { list-style: decimal; padding-left: 22px; margin-top: 10px; }
+.prose .lead { font-size: 18px; color: var(--text); }
+.prose h2[id] { scroll-margin-top: 96px; }
+.toc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px 24px; margin-bottom: 36px; }
+.prose .toc h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); margin: 0 0 10px; }
+.toc ol { columns: 2 220px; column-gap: 32px; margin-top: 0; }
+.toc li { break-inside: avoid; }
+.prose .toc a { font-weight: 500; text-decoration: none; }
+.prose .toc a:hover { text-decoration: underline; }
+.table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.info-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.info-table th, .info-table td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-2); }
+.info-table thead th, .info-table tbody th { color: var(--text); font-weight: 700; background: var(--surface-2); }
+.info-table tbody th { width: 34%; }
+.info-table tr:last-child th, .info-table tr:last-child td { border-bottom: 0; }
+.draft-note { border: 1px dashed var(--primary); background: var(--primary-soft); color: var(--text); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 28px; font-size: 15px; }
+mark.todo { background: #fff1b8; color: #5c4400; padding: 0 4px; border-radius: 4px; }
+:root[data-theme="dark"] mark.todo { background: #5c4400; color: #fff1b8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) mark.todo { background: #5c4400; color: #fff1b8; } }
+
+/* App mode (?app=1): page shown inside the Olygo mobile app */
+.in-app .site-header, .in-app .site-footer, .in-app .skip-link { display: none; }
+.in-app .page-hero { padding: 24px 0 16px; text-align: left; }
+.in-app .page-hero h1 { font-size: 28px; }
+.in-app .page-hero .kicker { margin-bottom: 8px; }
+.in-app .prose { border: 0; box-shadow: none; background: transparent; padding: 0 0 8px; }
+.prose .table-wrap + p, .prose ol + p, .prose .table-wrap + h2 { margin-top: 14px; }
+.in-app main { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+
 @media (max-width: 960px) {
   body.soon .nav-actions .soon-nav-cta { display: inline-flex; }
   .soon-hero { min-height: 0; }

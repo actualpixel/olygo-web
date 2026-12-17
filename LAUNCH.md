@@ -6,7 +6,7 @@ The site currently runs in **coming-soon mode**:
 | --- | --- |
 | `index.html` | Coming-soon page (countdown + waitlist). This is what visitors see. |
 | `preview.html` | The full landing page, parked for launch day. `noindex`, so search engines skip it. |
-| `privacy.html`, `terms.html`, `safety.html`, `404.html` | Live as usual. Their nav links to sections point at `preview.html#…` for now. |
+| `privacy.html`, `terms.html`, `community-guidelines.html`, `safety.html`, `grievance.html`, `child-safety.html`, `delete-account.html`, `404.html` | Live as usual. Their nav links to sections point at `preview.html#…` for now. |
 
 ## Before going live with the coming-soon page
 
@@ -25,7 +25,33 @@ mv index.html coming-soon.html        # keep it, or delete it
 mv preview.html index.html
 sed -i '' 's/noindex, nofollow/index, follow, max-image-preview:large/' index.html
 sed -i '' 's#<title>#<link rel="canonical" href="https://olygo.app/">\n  <title>#' index.html
-sed -i '' 's#href="preview.html\##href="./\##g; s#href="./\#waitlist"#href="./\#download"#g' privacy.html terms.html safety.html 404.html
+sed -i '' 's#href="preview.html\##href="./\##g; s#href="./\#waitlist"#href="./\#download"#g' privacy.html terms.html community-guidelines.html safety.html grievance.html child-safety.html delete-account.html 404.html
 ```
 
 Then replace the placeholder App Store / Google Play links in `index.html` (search for `TODO`).
+
+## Legal pages (drafts — need counsel approval)
+
+Privacy, Terms, Community guidelines, Grievance, Child safety and Delete account are drafts. Every `<mark class="todo">[…]</mark>` must be filled in, then remove the `draft-note` box on each page and update "Last updated". Find what is left with:
+
+```bash
+grep -n 'class="todo"\|draft-note' *.html
+```
+
+## Showing legal pages in the mobile app
+
+Open the policy URL with `?embed=true` in a WebView or in-app browser (SFSafariViewController / Custom Tabs) to hide the site header and footer. Add `&theme=dark` or `&theme=light` to match the app. Otherwise the page uses the browser’s saved Olygo theme or the system preference.
+
+| Screen in app | URL |
+| --- | --- |
+| Privacy policy | `https://olygo.in/privacy.html?embed=true` |
+| Terms of service | `https://olygo.in/terms.html?embed=true` |
+| Community guidelines | `https://olygo.in/community-guidelines.html?embed=true` |
+| Safety tips | `https://olygo.in/safety.html?embed=true` |
+| Grievance redressal | `https://olygo.in/grievance.html?embed=true` |
+| Child safety standards | `https://olygo.in/child-safety.html?embed=true` |
+| Delete account | `https://olygo.in/delete-account.html?embed=true` |
+
+Use `https://olygo.in/delete-account.html` for the Play Console.
+
+WebView settings: allow JavaScript (only the site's own scripts run; CSP blocks everything else), open `mailto:`, `tel:` and external `https://` links outside the WebView, and keep navigation limited to `olygo.in`.

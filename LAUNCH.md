@@ -40,16 +40,18 @@ grep -n 'class="todo"\|draft-note' *.html
 
 ## Showing legal pages in the mobile app
 
-Open the same page with `?app=1` in a WebView or in-app browser (SFSafariViewController / Custom Tabs). This hides the site header and footer. Add `&theme=dark` or `&theme=light` to match the app; without it the page follows the system theme.
+Open the policy URL with `?embed=true` in a WebView or in-app browser (SFSafariViewController / Custom Tabs) to hide the site header and footer. Add `&theme=dark` or `&theme=light` to match the app. Otherwise the page uses the browser’s saved Olygo theme or the system preference.
 
 | Screen in app | URL |
 | --- | --- |
-| Privacy policy | `https://olygo.in/privacy.html?app=1` |
-| Terms of service | `https://olygo.in/terms.html?app=1` |
-| Community guidelines | `https://olygo.in/community-guidelines.html?app=1` |
-| Safety tips | `https://olygo.in/safety.html?app=1` |
-| Grievance redressal | `https://olygo.in/grievance.html?app=1` |
-| Child safety standards | `https://olygo.in/child-safety.html?app=1` |
-| Delete account (Play Console URL, without `?app=1`) | `https://olygo.in/delete-account.html` |
+| Privacy policy | `https://olygo.in/privacy.html?embed=true` |
+| Terms of service | `https://olygo.in/terms.html?embed=true` |
+| Community guidelines | `https://olygo.in/community-guidelines.html?embed=true` |
+| Safety tips | `https://olygo.in/safety.html?embed=true` |
+| Grievance redressal | `https://olygo.in/grievance.html?embed=true` |
+| Child safety standards | `https://olygo.in/child-safety.html?embed=true` |
+| Delete account | `https://olygo.in/delete-account.html?embed=true` |
+
+Use `https://olygo.in/delete-account.html` for the Play Console.
 
 WebView settings: allow JavaScript (only the site's own scripts run; CSP blocks everything else), open `mailto:`, `tel:` and external `https://` links outside the WebView, and keep navigation limited to `olygo.in`.

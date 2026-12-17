@@ -595,14 +595,19 @@ mark.todo { background: #fff1b8; color: #5c4400; padding: 0 4px; border-radius: 
 :root[data-theme="dark"] mark.todo { background: #5c4400; color: #fff1b8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) mark.todo { background: #5c4400; color: #fff1b8; } }
 
-/* App mode (?app=1): page shown inside the Olygo mobile app */
-.in-app .site-header, .in-app .site-footer, .in-app .skip-link { display: none; }
-.in-app .page-hero { padding: 24px 0 16px; text-align: left; }
-.in-app .page-hero h1 { font-size: 28px; }
-.in-app .page-hero .kicker { margin-bottom: 8px; }
-.in-app .prose { border: 0; box-shadow: none; background: transparent; padding: 0 0 8px; }
 .prose .table-wrap + p, .prose ol + p, .prose .table-wrap + h2 { margin-top: 14px; }
-.in-app main { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+
+/* Embedded legal pages (?embed=true) */
+.policy-embedded { scroll-padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+.policy-embedded .site-header, .policy-embedded .site-footer, .policy-embedded .skip-link { display: none; }
+.policy-embedded main {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    calc(16px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+  overflow-wrap: anywhere;
+}
+.policy-embedded .page-hero { padding: 24px 0 16px; }
+.policy-embedded .prose { padding: clamp(16px, 5vw, 56px); }
+.policy-embedded .prose h2[id] { scroll-margin-top: 0; }
 
 @media (max-width: 960px) {
   body.soon .nav-actions .soon-nav-cta { display: inline-flex; }

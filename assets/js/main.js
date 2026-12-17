@@ -67,18 +67,6 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* App mode: keep ?app=1 (and theme) on links between site pages */
-  if (root.classList.contains('in-app')) {
-    var keep = new URLSearchParams(window.location.search);
-    var q = 'app=1' + (keep.get('theme') ? '&theme=' + encodeURIComponent(keep.get('theme')) : '');
-    document.querySelectorAll('a[href]').forEach(function (a) {
-      var href = a.getAttribute('href');
-      if (!/^[a-z0-9-]+\.html(#.*)?$/i.test(href)) return;
-      var parts = href.split('#');
-      a.setAttribute('href', parts[0] + '?' + q + (parts[1] ? '#' + parts[1] : ''));
-    });
-  }
-
   /* Harden any external links */
   document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
     a.setAttribute('rel', 'noopener noreferrer');

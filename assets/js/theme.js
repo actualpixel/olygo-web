@@ -1,14 +1,28 @@
-/* Applies saved theme before first paint (loaded in <head>, CSP-safe).
-   App mode: the Olygo mobile app opens legal pages with ?app=1 (optional &theme=dark|light).
-   That hides the site header and footer so the page reads as an in-app screen. */
+/* Applies the layout and theme before first paint (loaded in <head>, CSP-safe). */
 (function () {
   var root = document.documentElement;
   var params;
   try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
-  var inApp = !!params && params.get('app') === '1';
-  var forced = params && params.get('theme');
-  if (inApp) root.classList.add('in-app');
-  if (inApp && (forced === 'light' || forced === 'dark')) {
+  var policyPath = /^\/(privacy|terms|community-guidelines|safety|grievance|child-safety|delete-account)\.html$/;
+  var embed = params ? params.getAll('embed') : [];
+  var embedded = policyPath.test(window.location.pathname) && embed.length === 1 && embed[0] === 'true';
+  var forced = embedded && params.get('theme');
+  var hasForcedTheme = forced === 'light' || forced === 'dark';
+
+  if (embedded) {
+    root.classList.add('policy-embedded');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('main a[href]:not([href^="#"])').forEach(function (link) {
+        var target = new URL(link.href);
+        if (target.origin !== window.location.origin || !policyPath.test(target.pathname)) return;
+        target.searchParams.set('embed', 'true');
+        if (hasForcedTheme) target.searchParams.set('theme', forced);
+        link.href = target.href;
+      });
+    });
+  }
+
+  if (hasForcedTheme) {
     root.setAttribute('data-theme', forced);
   } else {
     try {

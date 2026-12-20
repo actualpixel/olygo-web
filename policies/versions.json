@@ -1,1 +1,44 @@
-{}
+{
+  "policies/child-safety/1.0.0.html": {
+    "contentSha256": "941cc1e97a85e5ae6bef6278b0b11529769d16e884192554016839ec6d6ec0ee",
+    "document": "child-safety",
+    "effectiveDate": "2026-12-20",
+    "version": "1.0.0"
+  },
+  "policies/community-guidelines/1.0.0.html": {
+    "contentSha256": "1af7a89e7e3cd57c1b7c21c0d4bbe9830cb6cb1a8ca1b95ba291f3232f04e8fd",
+    "document": "community-guidelines",
+    "effectiveDate": "2026-12-20",
+    "version": "1.0.0"
+  },
+  "policies/delete-account/1.0.0.html": {
+    "contentSha256": "6c08d8007800f795912ee5e00bdcedbafe01d1da07889d7d558410d8a580666f",
+    "document": "delete-account",
+    "effectiveDate": "2026-12-20",
+    "version": "1.0.0"
+  },
+  "policies/grievance/1.0.0.html": {
+    "contentSha256": "907901d10973e6528198fc15145cf2edb33eb192e1d5d0a485d9bc4d6468de34",
+    "document": "grievance",
+    "effectiveDate": "2026-12-20",
+    "version": "1.0.0"
+  },
+  "policies/privacy/1.0.0.html": {
+    "contentSha256": "48dd8a3025f7f3587ee795a25e08c5af1037151dde1e974fa6e0a940b130d7fa",
+    "document": "privacy",
+    "effectiveDate": "2026-12-20",
+    "version": "1.0.0"
+  },
+  "policies/safety/1.0.0.html": {
+    "contentSha256": "deee4323797310ad054fe53b81ae2fa6e5da72425ea3baf20b59c79bfd261540",
+    "document": "safety",
+    "effectiveDate": "2026-12-20",
+    "version": "1.0.0"
+  },
+  "policies/terms/1.0.0.html": {
+    "contentSha256": "be57beac8db94677bfe95ed31b6586bc6f84e6ce696cdf99ea5cca1786accec1",
+    "document": "terms",
+    "effectiveDate": "2026-12-20",
+    "version": "1.0.0"
+  }
+}

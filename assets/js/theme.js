@@ -3,7 +3,7 @@
   var root = document.documentElement;
   var params;
   try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
-  var policyPath = /^\/(privacy|terms|community-guidelines|safety|grievance|child-safety|delete-account)\.html$/;
+  var policyPath = /^\/(?:(?:privacy|terms|community-guidelines|safety|grievance|child-safety|delete-account)\.html|policies\/(?:privacy|terms|community-guidelines|safety|grievance|child-safety|delete-account)\/[A-Za-z0-9][A-Za-z0-9._-]{0,79}\.html)$/;
   var embed = params ? params.getAll('embed') : [];
   var embedded = policyPath.test(window.location.pathname) && embed.length === 1 && embed[0] === 'true';
   var forced = embedded && params.get('theme');

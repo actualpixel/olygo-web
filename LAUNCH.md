@@ -15,7 +15,7 @@ The site currently runs in **coming-soon mode**:
    - set `data-endpoint="https://formspree.io/f/XXXX"` on `<form id="waitlist">`
    - add the service origin to `connect-src` in the Content-Security-Policy meta tag, e.g. `connect-src 'self' https://formspree.io;`
 
-   Until an endpoint is set, joining opens the visitor's email app addressed to `hello@olygo.app` (`data-fallback`).
+   Until an endpoint is set, joining opens the visitor's email app addressed to `support@olygo.in` (`data-fallback`).
 
 ## On launch day
 
@@ -24,7 +24,7 @@ cd web
 mv index.html coming-soon.html        # keep it, or delete it
 mv preview.html index.html
 sed -i '' 's/noindex, nofollow/index, follow, max-image-preview:large/' index.html
-sed -i '' 's#<title>#<link rel="canonical" href="https://olygo.app/">\n  <title>#' index.html
+sed -i '' 's#https://olygo.in/preview.html#https://olygo.in/#g' index.html
 sed -i '' 's#href="preview.html\##href="./\##g; s#href="./\#waitlist"#href="./\#download"#g' privacy.html terms.html community-guidelines.html safety.html grievance.html child-safety.html delete-account.html 404.html
 ```
 
@@ -32,7 +32,7 @@ Then replace the placeholder App Store / Google Play links in `index.html` (sear
 
 ## Legal pages (drafts — need counsel approval)
 
-Privacy, Terms, Community guidelines, Grievance, Child safety and Delete account are drafts. Every `<mark class="todo">[…]</mark>` must be filled in, then remove the `draft-note` box on each page and update "Last updated". Find what is left with:
+Privacy, Terms, Community guidelines, Safety Tips, Grievance, Child Safety and Delete Account are drafts. Resolve every `<mark class="todo">…</mark>` and obtain approval before removing draft notices or assigning approved effective dates. See [India compliance readiness](COMPLIANCE_READINESS.md) for the owner inputs, version archive workflow, and publication sequence. Do not deploy drafts as approved policies. Find what is left with:
 
 ```bash
 grep -n 'class="todo"\|draft-note' *.html
@@ -54,4 +54,4 @@ Open the policy URL with `?embed=true` in a WebView or in-app browser (SFSafariV
 
 Use `https://olygo.in/delete-account.html` for the Play Console.
 
-WebView settings: allow JavaScript (only the site's own scripts run; CSP blocks everything else), open `mailto:`, `tel:` and external `https://` links outside the WebView, and keep navigation limited to `olygo.in`.
+WebView settings: allow the site's JavaScript, restrict canonical document paths and explicitly approved resource origins, and verify safe handling of external links. The archive URLs also support `embed=true` and `theme`. Android resource origins for existing fonts are `https://fonts.googleapis.com` and `https://fonts.gstatic.com`.
